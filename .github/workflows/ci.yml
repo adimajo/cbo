@@ -64,6 +64,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: pages
           publish_dir: docs/build/html
+          destination_dir: docs  # GitHub Pages serves the pages branch from /docs
           force_orphan: true
 
   docker:
