@@ -1,0 +1,16 @@
+name: Dependency audit
+
+# New vulnerabilities are published against dependencies that did not change, so audit the lockfile on a schedule too.
+on:
+  schedule:
+    - cron: "0 6 1 * *"  # 06:00 UTC on the 1st of every month
+  workflow_dispatch:
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run pip-audit
